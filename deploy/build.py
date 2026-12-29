@@ -127,7 +127,10 @@ def rewrite_font_extensions(content: str) -> str:
     Updates .ttf, .otf, and .woff references in HTML/CSS to .woff2
     """
     return re.sub(
-        r"\.(ttf|otf|woff)(?=[\"'\)\?\s#])", ".woff2", content, flags=re.IGNORECASE
+        r"\.(ttf|otf|woff|truetype)(?=[\"'\)\?\s#])",
+        ".woff2",
+        content,
+        flags=re.IGNORECASE,
     )
 
 
